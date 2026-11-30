@@ -90,7 +90,7 @@ End state: less motion, the motion that stays is polished and intentional, and n
 Emil's version makes web UI feel like an iOS app. Natively the platform already does most of that, so the steps get shorter, not skipped. The example is a filters sheet.
 
 1. **`/pick-ui-library`**: "we need a sheet for the filters, should we build it or use what the system ships?". The answer is `.sheet` with `.presentationDetents([.medium, .large])`, not a hand-rolled drawer.
-2. **`/gestures`**: "build the filters sheet with detents at half and full height; tapping a filter chip shouldn't start a drag". The system sheet already gives drag, flick-to-dismiss and velocity-aware detents. What's left: chips are `Button`s, which win their own touches, and a horizontal chip row sits in a `ScrollView(.horizontal)` so vertical drags still move the sheet.
+2. **`/gestures`**: "build the filters sheet with detents at half and full height; tapping a filter chip shouldn't start a drag". The system sheet already gives drag, flick-to-dismiss and velocity-aware detents. What's left: chips are `Button`s, which win their own touches, and a horizontal chip row sits in a `ScrollView(.horizontal)`, which should leave vertical drags to the sheet. Test that on a device.
 3. **`/mobile-native`**: "make sure this screen feels right on a phone". Natively there is no input zoom and no sticky hover. What's left: nothing under the home indicator, the right keyboard type, the keyboard out of the way, and press feedback on touch-down.
 4. **`/animation-performance`**: "make sure this sheet stays smooth with 200 filters". A `VStack` in a `ScrollView` builds every row up front, so use `List` or `LazyVStack`, then confirm with the Animation Hitches instrument.
 

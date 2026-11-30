@@ -1,11 +1,13 @@
 ---
 name: emil-design-eng
-description: Emil Kowalski's design-engineering philosophy for UI polish, component design, animation decisions, and the invisible details that make software feel great, applied to SwiftUI on iOS. Use when building or reviewing a SwiftUI view's interactions and polish (press states, ButtonStyle, transitions, springs vs timing curves, anchors and origins, matchedGeometryEffect, masks and reveals, drag details, haptics, Reduce Motion) and no narrower skill fits.
+description: Emil Kowalski's design-engineering philosophy for UI polish, component design, animation decisions, and the invisible details that make software feel great, applied to SwiftUI on iOS. Use when building or reviewing a SwiftUI view's interactions and polish (press states, ButtonStyle, transitions, springs vs timing curves, anchors and origins, matchedGeometryEffect, masks and reveals, drag details, haptics, Reduce Motion) and no narrower skill fits. Also the entry point when the user asks to run one of Emil's workflows (Build Something New, Fix an Existing App, Build for Mobile).
 ---
 
 # Design Engineering (SwiftUI)
 
 > Adapted from Emil Kowalski's [`emil-design-eng`](https://github.com/emilkowalski/skills/tree/cdc447ac47ade70daa931b5134a56f9ba0b26e95/skills/emil-design-eng) skill. The design judgment is his. The SwiftUI is this port's, so report problems with it to [emil-design-swiftui](https://github.com/OrenSegal/emil-design-swiftui/issues), not to Emil.
+
+**Running a workflow:** when the user names Build Something New, Fix an Existing App or Build for Mobile, read the steps in [`ask-emil`](../ask-emil/SKILL.md#workflows) and run them in order. Some steps (`prototype`, `pick-ui-library`, `review-animations`, `learn-taste`) are user-invoked only: read that step's `SKILL.md` by path and follow it, or ask the user to type the slash command.
 
 ## Initial Response
 

@@ -190,4 +190,4 @@ struct DropZone: View {
 | clsx (conditional `className`) | SwiftUI has no class strings | Conditions in modifier values |
 | cva (variant-driven Tailwind styling) | No Tailwind, no class variants | A custom `ButtonStyle` / `ViewModifier` taking an enum for size and intent |
 | next-themes (no flash on load) | The system switches light and dark and there's no server-rendered first paint to flash | Semantic and asset-catalog colors; `.preferredColorScheme` for an in-app override |
-| Emil's specific library picks (base-ui, Vaul, motion, NumberFlow, Liveline, recharts, dnd kit, Virtuoso, zustand) | React libraries; he hasn't picked Swift equivalents | The first-party answers in the list above |
+| Emil's specific library picks (base-ui, motion, NumberFlow, Liveline, recharts, dnd kit, Virtuoso, zustand) | React libraries; he hasn't picked Swift equivalents | The first-party answers in the list above |

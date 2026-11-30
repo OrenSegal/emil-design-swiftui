@@ -49,7 +49,7 @@ Emil groups his skills into three workflows on [aiforui.dev](https://aiforui.dev
 - **Fix an Existing App:** `remove-animations`, `improve-animations`, `find-animation-opportunities`, `animate`, `animation-performance`. For an app whose motion feels off.
 - **Build for Mobile:** `pick-ui-library`, `gestures`, `mobile-native`, `animation-performance`. A system sheet with detents, chips that don't start a drag, safe areas and keyboard, and a long list that stays smooth.
 
-Each skill in a workflow knows the step after it, so you can just say "run Build for Mobile on the filters screen". `ask-emil` holds the steps with example prompts. As a Claude Code plugin, skills are namespaced: `/emil-design-swiftui:gestures`.
+Each skill in a workflow names the step after it, and `emil-design-eng` picks up a request like "run Build for Mobile on the filters screen". `ask-emil` holds the steps with example prompts. Four steps (`prototype`, `pick-ui-library`, `review-animations`, `learn-taste`) are user-invoked, as in Emil's originals, so type those slash commands yourself or let the agent read them. As a Claude Code plugin, skills are namespaced: `/emil-design-swiftui:gestures`.
 
 ## What changed from the web version
 
