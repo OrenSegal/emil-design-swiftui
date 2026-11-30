@@ -1,6 +1,6 @@
 {
   "name": "emil-design-swiftui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Unofficial SwiftUI adaptation of Emil Kowalski's design-engineering and animation skills (emilkowalski/skills, MIT) for native iOS apps. Not written, reviewed or endorsed by Emil.",
   "author": {
     "name": "Oren Segal"

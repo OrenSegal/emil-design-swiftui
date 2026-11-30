@@ -5,7 +5,9 @@ description: Search a SwiftUI/UIKit iOS codebase or UI for places that don't ani
 
 # Finding Animation Opportunities
 
-> Adapted from Emil Kowalski's [`find-animation-opportunities`](https://github.com/emilkowalski/skills/tree/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/skills/find-animation-opportunities) skill. The design judgment is his. The SwiftUI is this port's, so report problems with it to [emil-design-swiftui](https://github.com/OrenSegal/emil-design-swiftui/issues), not to Emil.
+> Adapted from Emil Kowalski's [`find-animation-opportunities`](https://github.com/emilkowalski/skills/tree/cdc447ac47ade70daa931b5134a56f9ba0b26e95/skills/find-animation-opportunities) skill. The design judgment is his. The SwiftUI is this port's, so report problems with it to [emil-design-swiftui](https://github.com/OrenSegal/emil-design-swiftui/issues), not to Emil.
+
+**In a workflow:** step 3 of Fix an Existing App (next: `/animate`, for the proposals the user accepts). When the user is running one, finish this step, show the result, and name the next step. The workflows are in [`ask-emil`](../ask-emil/SKILL.md#workflows).
 
 ## Initial Response
 

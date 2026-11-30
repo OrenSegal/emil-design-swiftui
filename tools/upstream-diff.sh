@@ -4,7 +4,7 @@
 # After porting the changes, update PIN here, UPSTREAM in validate.sh, the commit link in README.md,
 # and the "Adapted from" link at the top of each skills/*/SKILL.md. tools/validate.sh fails until they agree.
 set -euo pipefail
-PIN=${PIN:-64eb3deb9a5fbfa041faf783e0bc3fd635872e9c}
+PIN=${PIN:-cdc447ac47ade70daa931b5134a56f9ba0b26e95}
 REPO=emilkowalski/skills
 head=$(git ls-remote "https://github.com/$REPO" HEAD | cut -f1) || exit 2
 [ -n "$head" ] || exit 2

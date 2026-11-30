@@ -5,7 +5,9 @@ description: Keep SwiftUI animations inside the frame budget on iPhone. Animate 
 
 # Animation Performance
 
-> Adapted from Emil Kowalski's [`animation-performance`](https://github.com/emilkowalski/skills/tree/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/skills/animation-performance) skill. The design judgment is his. The SwiftUI is this port's, so report problems with it to [emil-design-swiftui](https://github.com/OrenSegal/emil-design-swiftui/issues), not to Emil.
+> Adapted from Emil Kowalski's [`animation-performance`](https://github.com/emilkowalski/skills/tree/cdc447ac47ade70daa931b5134a56f9ba0b26e95/skills/animation-performance) skill. The design judgment is his. The SwiftUI is this port's, so report problems with it to [emil-design-swiftui](https://github.com/OrenSegal/emil-design-swiftui/issues), not to Emil.
+
+**In a workflow:** the last step of Build for Mobile and of Fix an Existing App. When the user is running one, finish this step, show the result, and name the next step. The workflows are in [`ask-emil`](../ask-emil/SKILL.md#workflows).
 
 ## Initial Response
 

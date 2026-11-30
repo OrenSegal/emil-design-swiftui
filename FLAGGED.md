@@ -130,11 +130,11 @@ Every web rule that has no sensible SwiftUI equivalent, collected from the closi
 
 | Web rule | Why it doesn't port | Native stand-in |
 | --- | --- | --- |
-| Default to Vaul for drawers | React library | `.sheet` + `.presentationDetents` |
+| Default to Base UI's Drawer (Vaul if already installed) | React libraries | `.sheet` + `.presentationDetents` |
 | Motion `drag` / `dragConstraints` / `dragElastic` / `dragMomentum` props | Library API | One line each in `.onChanged` / `.onEnded` (table above) |
 | `useMotionValue` / `useTransform` to bypass React renders | No render-bypassing value in SwiftUI; gesture updates are state updates | Local `@State` / `@GestureState`, small body, render-time effects |
 | CSS-transition release for CSS-only components | No CSS | Timing curve via `withAnimation` when there's no velocity |
-| `data-vaul-no-drag` | Vaul attribute | Controls win their own touches; scope the `DragGesture` to the grabber |
+| `data-base-ui-swipe-ignore` / `data-vaul-no-drag` | Library attributes | Controls win their own touches; scope the `DragGesture` to the grabber |
 | `touch-action: pan-x` / `pan-y` | Browser scroll arbitration | No direct equivalent; `.swipeActions`, `.simultaneousGesture` with an axis check, or `UIGestureRecognizerRepresentable` |
 | Gate hover behind `@media (hover: hover) and (pointer: fine)` | Touches don't fire `.onHover`, so there are no phantom hovers | Hover is pointer-only (iPad, Mac): never the only affordance; prefer `.hoverEffect` |
 | Test via the dev server on local IP | Web workflow | Run a Release build on a real iPhone |

@@ -5,7 +5,9 @@ description: Build a SwiftUI animation from scratch on iOS, making the decisions
 
 # Building Animations
 
-> Adapted from Emil Kowalski's [`animate`](https://github.com/emilkowalski/skills/tree/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/skills/animate) skill. The design judgment is his. The SwiftUI is this port's, so report problems with it to [emil-design-swiftui](https://github.com/OrenSegal/emil-design-swiftui/issues), not to Emil.
+> Adapted from Emil Kowalski's [`animate`](https://github.com/emilkowalski/skills/tree/cdc447ac47ade70daa931b5134a56f9ba0b26e95/skills/animate) skill. The design judgment is his. The SwiftUI is this port's, so report problems with it to [emil-design-swiftui](https://github.com/OrenSegal/emil-design-swiftui/issues), not to Emil.
+
+**In a workflow:** step 2 of Build Something New (next: `/break-ui`); step 4 of Fix an Existing App (next: `/animation-performance`). When the user is running one, finish this step, show the result, and name the next step. The workflows are in [`ask-emil`](../ask-emil/SKILL.md#workflows).
 
 ## Initial Response
 
