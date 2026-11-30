@@ -5,7 +5,7 @@ description: Coordinate several SwiftUI views that animate together on iOS — d
 
 # Choreographing Motion
 
-> Adapted from Emil Kowalski's [`choreograph`](https://github.com/emilkowalski/skills/tree/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/skills/choreograph) skill. The design judgment is his. The SwiftUI is this port's, so report problems with it to [emil-design-swiftui](https://github.com/OrenSegal/emil-design-swiftui/issues), not to Emil.
+> Adapted from Emil Kowalski's [`choreograph`](https://github.com/emilkowalski/skills/tree/cdc447ac47ade70daa931b5134a56f9ba0b26e95/skills/choreograph) skill. The design judgment is his. The SwiftUI is this port's, so report problems with it to [emil-design-swiftui](https://github.com/OrenSegal/emil-design-swiftui/issues), not to Emil.
 
 ## Initial Response
 

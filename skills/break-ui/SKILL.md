@@ -5,7 +5,9 @@ description: "Try to break a SwiftUI view by feeding it worst-case data (long na
 
 # Breaking UI
 
-> Adapted from Emil Kowalski's [`break-ui`](https://github.com/emilkowalski/skills/tree/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/skills/break-ui) skill. The design judgment is his. The SwiftUI is this port's, so report problems with it to [emil-design-swiftui](https://github.com/OrenSegal/emil-design-swiftui/issues), not to Emil.
+> Adapted from Emil Kowalski's [`break-ui`](https://github.com/emilkowalski/skills/tree/cdc447ac47ade70daa931b5134a56f9ba0b26e95/skills/break-ui) skill. The design judgment is his. The SwiftUI is this port's, so report problems with it to [emil-design-swiftui](https://github.com/OrenSegal/emil-design-swiftui/issues), not to Emil.
+
+**In a workflow:** step 3 of Build Something New (next: `/review-animations`). When the user is running one, finish this step, show the result, and name the next step. The workflows are in [`ask-emil`](../ask-emil/SKILL.md#workflows).
 
 ## Initial Response
 

@@ -5,7 +5,9 @@ description: Build drag, swipe, and sheet interactions in SwiftUI that track the
 
 # Gesture-Driven UI
 
-> Adapted from Emil Kowalski's [`gestures`](https://github.com/emilkowalski/skills/tree/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c/skills/gestures) skill. The design judgment is his. The SwiftUI is this port's, so report problems with it to [emil-design-swiftui](https://github.com/OrenSegal/emil-design-swiftui/issues), not to Emil.
+> Adapted from Emil Kowalski's [`gestures`](https://github.com/emilkowalski/skills/tree/cdc447ac47ade70daa931b5134a56f9ba0b26e95/skills/gestures) skill. The design judgment is his. The SwiftUI is this port's, so report problems with it to [emil-design-swiftui](https://github.com/OrenSegal/emil-design-swiftui/issues), not to Emil.
+
+**In a workflow:** step 2 of Build for Mobile (next: `/mobile-native`). When the user is running one, finish this step, show the result, and name the next step. The workflows are in [`ask-emil`](../ask-emil/SKILL.md#workflows).
 
 How to build gestures that feel physical. A gesture is direct manipulation: while the finger is down, the UI is the finger; the moment it lifts, physics takes over. Every rule below follows from that split.
 
@@ -13,7 +15,7 @@ Shared tokens (`.emilEaseOut()`, `.emilDrawer()`, `Spring.emilUI`, `Spring.emilM
 
 ## First decision: build it, or use what the system ships?
 
-Doing a drawer gesture *right* means momentum-based dragging, overlay opacity matched to drag progress, velocity-aware dismissal, focus trapping, and an escape route. That is weeks of edge cases, not an afternoon. On the web Emil's answer is Vaul, which exists precisely because this is hard to hand-roll. On iOS the answer is the system: it already ships most of these interactions, correct, with the muscle memory users bring from every other app.
+Doing a drawer gesture *right* means momentum-based dragging, overlay opacity matched to drag progress, velocity-aware dismissal, focus trapping, and an escape route. That is weeks of edge cases, not an afternoon. On the web Emil's answer is Base UI's Drawer (or Vaul, if the project already has it), because this is hard to hand-roll. On iOS the answer is the system: it already ships most of these interactions, correct, with the muscle memory users bring from every other app.
 
 | Interaction | Use | Hand-roll only when |
 | --- | --- | --- |
@@ -321,9 +323,9 @@ There's no SwiftUI equivalent of Motion's `drag` / `dragConstraints` / `dragElas
 | `dragMomentum={false}` | The default: nothing moves after `.onEnded` unless you animate it |
 | `animate(y, 0, { velocity })` | `withAnimation(.interpolatingSpring(_, initialVelocity: relative))` |
 
-## Sheets without springs: the Vaul curve
+## Sheets without springs: the iOS sheet curve
 
-Vaul (a web library) mimics the iOS sheet with pure CSS to stay small: `cubic-bezier(0.32, 0.72, 0, 1)` over **500 ms**. That is `.emilDrawer()` in Motion.swift. The curve is extremely steep at the start, which is what lets a 500 ms duration still feel snappy while it lands with a spring-like gentle settle. On iOS you rarely need it (the system sheet *is* the original). Use it for a custom edge-attached panel opened by a button, where there's no gesture velocity to carry. Two rules from it:
+On the web, Base UI's Drawer is unstyled, so its motion is yours to write. Emil uses the curve Vaul (a web library) uses to mimic the iOS sheet with pure CSS: `cubic-bezier(0.32, 0.72, 0, 1)` over **500 ms**. That is `.emilDrawer()` in Motion.swift. The curve is extremely steep at the start, which is what lets a 500 ms duration still feel snappy while it lands with a spring-like gentle settle. On iOS you rarely need it (the system sheet *is* the original). Use it for a custom edge-attached panel opened by a button, where there's no gesture velocity to carry. Three rules for it:
 
 - A **small floating drawer** (not touching the screen edge) should override to ~200 ms. The 500 ms iOS timing only reads right on a full-width, edge-attached sheet. Vaul's override curve is `cubic-bezier(0.165, 0.84, 0.44, 1)`:
 
@@ -359,8 +361,17 @@ struct FloatingDrawer: View {
 ```
 
 - **The component must feel like a single entity.** If the drawer opens in 200 ms, its height changes and content crossfades must live in the same timing family. One slow sub-animation makes the whole thing feel broken.
+- **No animation while the finger is down.** Base UI marks the popup `data-swiping` during a drag and turns its transition off there, or the drawer trails the finger. The SwiftUI trap is the same: an `.animation(_:value:)` keyed to the drag offset animates every `.onChanged` frame. Switch it off for the track phase, and let the release start the curve or spring:
 
-Vaul marks interactive children with `data-vaul-no-drag` so pressing a button inside the drawer doesn't start a drag. In SwiftUI, `Button`, `Slider`, and other controls handle their own touches, but how a parent `DragGesture` arbitrates with a drag that *starts* on a control is worth testing per control. If the drawer moves when it shouldn't, for your drawer, attach the `DragGesture` to the grabber/header region only, not to the whole panel.
+```swift
+// fragment
+.offset(y: offset)
+.animation(isDragging ? nil : .emilDrawer(), value: offset)
+```
+
+On the web, Base UI marks interactive children with `data-base-ui-swipe-ignore` (Vaul: `data-vaul-no-drag`) so pressing a button inside the drawer doesn't start a drag. In SwiftUI, `Button`, `Slider`, and other controls handle their own touches, but how a parent `DragGesture` arbitrates with a drag that *starts* on a control is worth testing per control. If the drawer moves when it shouldn't, for your drawer, attach the `DragGesture` to the grabber/header region only, not to the whole panel.
+
+The web attribute also takes an axis: a horizontal row of filter chips ignores horizontal swipes but still lets a vertical drag move the drawer. In a system sheet, put the chips in a `ScrollView(.horizontal)`: it claims horizontal pans, and vertical pans still go to the sheet's detents. In a custom drawer, keep the `DragGesture` off the chip row, or check the axis in `.onChanged` and ignore drags where `abs(translation.width) > abs(translation.height)`. Test both directions on a device.
 
 ## Spatial consistency
 
@@ -460,11 +471,11 @@ A "weird" spring is usually fixed by raising `dampingRatio` toward 1 (Emil's web
 
 | Web rule | Why it doesn't port | Native stand-in |
 | --- | --- | --- |
-| Default to Vaul for drawers | React library | `.sheet` + `.presentationDetents` |
+| Default to Base UI's Drawer (Vaul if already installed) | React libraries | `.sheet` + `.presentationDetents` |
 | Motion `drag` / `dragConstraints` / `dragElastic` / `dragMomentum` props | Library API | One line each in `.onChanged` / `.onEnded` (table above) |
 | `useMotionValue` / `useTransform` to bypass React renders | No render-bypassing value in SwiftUI; gesture updates are state updates | Local `@State` / `@GestureState`, small body, render-time effects |
 | CSS-transition release for CSS-only components | No CSS | Timing curve via `withAnimation` when there's no velocity |
-| `data-vaul-no-drag` | Vaul attribute | Controls win their own touches; scope the `DragGesture` to the grabber |
+| `data-base-ui-swipe-ignore` / `data-vaul-no-drag` | Library attributes | Controls win their own touches; scope the `DragGesture` to the grabber |
 | `touch-action: pan-x` / `pan-y` | Browser scroll arbitration | No direct equivalent; `.swipeActions`, `.simultaneousGesture` with an axis check, or `UIGestureRecognizerRepresentable` |
 | Gate hover behind `@media (hover: hover) and (pointer: fine)` | Touches don't fire `.onHover`, so there are no phantom hovers | Hover is pointer-only (iPad, Mac): never the only affordance; prefer `.hoverEffect` |
 | Test via the dev server on local IP | Web workflow | Run a Release build on a real iPhone |

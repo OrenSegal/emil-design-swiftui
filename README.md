@@ -14,7 +14,7 @@ If these help you, go to the source:
 - [Sign up to his newsletter](https://aiforui.dev/newsletter) for new skills.
 - For anything that runs in a browser, use his web skills: `npx skills@latest add emilkowalski/skills`.
 
-I'm [Oren Segal](https://github.com/OrenSegal), and I ported them to SwiftUI from upstream commit [`64eb3de`](https://github.com/emilkowalski/skills/tree/64eb3deb9a5fbfa041faf783e0bc3fd635872e9c). Where this port departs from his rules, [CONVERSION.md](CONVERSION.md) and [FLAGGED.md](FLAGGED.md) say how and why. The "Cut the slop" section in `emil-design-eng` adapts rules from [unslop-ui](https://github.com/felipebasurto/unslop-ui) by Felipe Basurto (MIT) to SwiftUI. Any mistake in the SwiftUI is mine, not his, so please report it [here](https://github.com/OrenSegal/emil-design-swiftui/issues) rather than on his repo.
+I'm [Oren Segal](https://github.com/OrenSegal), and I ported them to SwiftUI from upstream commit [`cdc447a`](https://github.com/emilkowalski/skills/tree/cdc447ac47ade70daa931b5134a56f9ba0b26e95). Where this port departs from his rules, [CONVERSION.md](CONVERSION.md) and [FLAGGED.md](FLAGGED.md) say how and why. The "Cut the slop" section in `emil-design-eng` adapts rules from [unslop-ui](https://github.com/felipebasurto/unslop-ui) by Felipe Basurto (MIT) to SwiftUI. Any mistake in the SwiftUI is mine, not his, so please report it [here](https://github.com/OrenSegal/emil-design-swiftui/issues) rather than on his repo.
 
 ## What it is
 
@@ -40,6 +40,16 @@ Or copy the folders in `skills/` into `~/.claude/skills/` (or a project's `.clau
 The skills use the curves, springs and press style in [`Motion.swift`](Sources/EmilMotion/Motion.swift) by name. Add this repo as a Swift package (product `EmilMotion`, iOS 18 / macOS 15), or copy that file into your app target and drop its `public`s. `xcrun swift test` runs its tests.
 
 The skill names match Emil's originals, so cross-references keep working. If you already have the web versions installed, install these into a project folder instead, or remove the web ones first.
+
+## Workflows
+
+Emil groups his skills into three workflows on [aiforui.dev](https://aiforui.dev/skills). This port runs the same three, with SwiftUI steps:
+
+- **Build Something New:** `prototype`, `animate`, `break-ui`, `review-animations`, `learn-taste`. One view from idea to ship.
+- **Fix an Existing App:** `remove-animations`, `improve-animations`, `find-animation-opportunities`, `animate`, `animation-performance`. For an app whose motion feels off.
+- **Build for Mobile:** `pick-ui-library`, `gestures`, `mobile-native`, `animation-performance`. A system sheet with detents, chips that don't start a drag, safe areas and keyboard, and a long list that stays smooth.
+
+Each skill in a workflow names the step after it, and `emil-design-eng` picks up a request like "run Build for Mobile on the filters screen". `ask-emil` holds the steps with example prompts. Four steps (`prototype`, `pick-ui-library`, `review-animations`, `learn-taste`) are user-invoked, as in Emil's originals, so type those slash commands yourself or let the agent read them. As a Claude Code plugin, skills are namespaced: `/emil-design-swiftui:gestures`.
 
 ## What changed from the web version
 

@@ -12,7 +12,7 @@ cd "$(dirname "$0")/.." || exit 1
 fail=0
 err() { echo "FAIL $*"; fail=1; }
 
-# Upstream skills at commit 64eb3de. Update when re-syncing with emilkowalski/skills.
+# Upstream skills at commit cdc447a. Update when re-syncing with emilkowalski/skills.
 UPSTREAM="animate animate-expo animation-performance animation-vocabulary apple-design ask-emil ask-sonner break-ui choreograph emil-design-eng find-animation-opportunities gestures improve-animations learn-taste mobile-native pick-ui-library prototype remove-animations review-animations write-swift"
 NOT_PORTED="animate-expo ask-sonner"
 
