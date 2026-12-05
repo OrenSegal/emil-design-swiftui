@@ -1,0 +1,14 @@
+# Commands that prove work is done. Source: .github/workflows/check.yml.
+# .claude/hooks/fast-gates.sh runs each `fast` before git commit and git push.
+# CI has no install step. The snippets job selects the newest installed Xcode.
+stacks:
+  skills:
+    # check.yml, job `structure` (ubuntu). Runs anywhere; needs bash and ruby.
+    fast: tools/validate.sh
+  swift:
+    # check.yml, job `package`. `xcrun swift build` is the compile step of that job's `xcrun swift test`.
+    fast: xcrun swift build
+    verify: xcrun swift test
+  snippets:
+    # check.yml, job `snippets`. Typechecks 109 swift blocks one by one (macOS, zsh, Xcode). Too slow for `fast`.
+    verify: tools/check-snippets.sh $(ls skills/*/*.md | grep -v '/write-swift/') *.md
