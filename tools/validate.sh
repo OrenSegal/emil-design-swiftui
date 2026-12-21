@@ -84,8 +84,11 @@ done)
 
 # The installer copies skills/<dir> and nothing else, so a skill has to work without the rest of
 # this repo: a relative link may not climb out of skills/, and a file whose code uses the shared
-# tokens has to say where tools/Motion.swift can be fetched from.
-MOTION_URL="https://raw.githubusercontent.com/OrenSegal/emil-design-swiftui/main/tools/Motion.swift"
+# tokens has to say where Motion.swift can be fetched from. GitHub's raw URL of a symlink returns the
+# link's target path as text, so the URL must name the real file.
+MOTION_URL="https://raw.githubusercontent.com/OrenSegal/emil-design-swiftui/main/Sources/EmilMotion/Motion.swift"
+motion_path=${MOTION_URL#*/main/}
+[ -f "$motion_path" ] && [ ! -L "$motion_path" ] || err "MOTION_URL must point at a real file, not a symlink: $motion_path"
 TOKENS='emil(EaseOut|EaseInOut|Drawer|Ease|Press|UI|Momentum)|\.pressable|rubberband\(|project\(velocity'
 for md in skills/*/*.md; do
   grep -o '\]([^)]*)' "$md" | sed 's/^](//; s/)$//' | while IFS= read -r link; do
