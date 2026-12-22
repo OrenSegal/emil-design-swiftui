@@ -76,7 +76,7 @@ tools/check-snippets.sh $(ls skills/*/*.md | grep -v /write-swift/) *.md
 
 Run the snippet check outside any sandbox, since the Swift macro plugin server needs its own. Three blocks in `write-swift` fail on purpose. That skill is Emil's original, unchanged. Its examples are fragments that call made-up helpers.
 
-A weekly job (`tools/upstream-diff.sh`) fails when Emil's repo moves past the pinned commit and lists the files he changed, so the port can follow him.
+A weekly job (`tools/upstream-diff.sh`) keeps one open issue listing the files Emil changed since the pinned commit, so the port can follow him.
 
 ## Reference
 

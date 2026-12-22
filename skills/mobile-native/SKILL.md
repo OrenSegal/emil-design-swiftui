@@ -21,7 +21,7 @@ Emil's original is a fix-it skill for web apps on phones: remove, one by one, th
 
 It does not design motion (that's `animate`) or build drags and sheets (that's `gestures`).
 
-The Swift in this skill uses this port's shared motion tokens (`.emilEaseOut()`, `Spring.emilUI`, `.buttonStyle(.pressable)` and the rest). They live in [`tools/Motion.swift`](https://raw.githubusercontent.com/OrenSegal/emil-design-swiftui/main/tools/Motion.swift), which is not installed with the skill, so copy that file into the app first.
+The Swift in this skill uses this port's shared motion tokens (`.emilEaseOut()`, `Spring.emilUI`, `.buttonStyle(.pressable)` and the rest). They live in [`tools/Motion.swift`](https://raw.githubusercontent.com/OrenSegal/emil-design-swiftui/main/Sources/EmilMotion/Motion.swift), which is not installed with the skill, so copy that file into the app first.
 
 ## Operating Posture
 

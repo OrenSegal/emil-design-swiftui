@@ -1,14 +1,15 @@
 name: upstream
 
-# Fails (and emails the repo owner) when emilkowalski/skills moves past the commit this port is based on.
+# Keeps one open issue listing what changed when emilkowalski/skills moves past the commit this port is
+# based on, and closes it when the port catches up. The run fails only when the check itself could not run.
 on:
   schedule:
     - cron: "0 9 * * 1"
   workflow_dispatch:
 
-# The job only reads the checkout and the public upstream repo.
 permissions:
   contents: read
+  issues: write
 
 jobs:
   check:
@@ -16,6 +17,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: tools/upstream-diff.sh
-        env:
+      - env:
           GITHUB_TOKEN: ${{ github.token }}
+          TITLE: Upstream emilkowalski/skills moved
+        run: |
+          rc=0; tools/upstream-diff.sh > drift.txt || rc=$?
+          cat drift.txt
+          [ "$rc" -le 1 ] || exit "$rc"
+          n=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty')
+          if [ "$rc" -eq 0 ]; then [ -z "$n" ] || gh issue close "$n" --comment "The port is level with upstream."
+          elif [ -n "$n" ]; then gh issue edit "$n" --body-file drift.txt
+          else gh issue create --title "$TITLE" --body-file drift.txt; fi
